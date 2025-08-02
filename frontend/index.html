@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Basic SEO -->
+    <title>Waves Lab</title>
+    <meta name="description"
+        content="Waves Lab builds premium products like WaveOS Monteverde and WaveBooks – innovation without the markup.">
+    <meta name="keywords" content="Waves Lab, WaveOS, WaveBooks, laptops, innovative software">
+    <meta name="author" content="Waves Lab">
+
+    <!-- Open Graph (Social Sharing) -->
+    <meta property="og:title" content="Waves Lab – Premium Tech, Honest Pricing" />
+    <meta property="og:description" content="Premium products, built for everyone. Discover WaveOS and WaveBooks." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:url" content="https://waves-labs.com" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Waves Lab – Premium Tech, Honest Pricing" />
+    <meta name="twitter:description" content="Premium products, built for everyone. Discover WaveOS and WaveBooks." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0ea5e9" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/icon.png" />
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+        function applyDarkMode() {
+            const isDark = localStorage.getItem('isDark') === 'true';
+            document.body.style.background = isDark ? 'black' : 'white';
+            document.body.style.color = isDark ? 'white' : 'black';
+        }
+
+        // Initial apply
+        applyDarkMode();
+
+        // Listen for storage changes (works across tabs)
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'isDark') {
+                applyDarkMode();
+            }
+        });
+
+        // Also observe localStorage changes in the same tab by overriding setItem
+        const originalSetItem = localStorage.setItem;
+        localStorage.setItem = function (key, value) {
+            originalSetItem.apply(this, arguments);
+            if (key === 'isDark') {
+                applyDarkMode();
+            }
+        };
+    </script>
+</body>
+</html>
