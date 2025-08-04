@@ -8,65 +8,110 @@ interface OverviewProps {
 const Overview = ({ isDark }: OverviewProps) => {
     const navigate = useNavigate();
 
-    // Product card data
+    // Product card data with custom backgrounds
     const productCards = [
         {
             icon: "/icon.png",
             title: "Wave Studio",
             description: "Unleash your creativity with powerful tools.",
-            imageClass: "bg-gradient-to-br from-[#80008038] to-[#0000ff3b]",
+            backgroundImage: "url('/wave-studio-bg.jpg')", // Custom background image
+            overlayColor: "bg-black/20", // Subtle overlay for text readability
         },
         {
             icon: "/icon.png",
             title: "WavePad",
             description: "The ultimate portable experience.",
-            imageClass: "bg-gradient-to-br from-[#00800038] to-[#0080802f]",
+            backgroundImage: "url('/wavepad-bg.jpg')",
+            overlayColor: "bg-black/10",
         },
         {
             icon: "/icon.png",
             title: "WaveBook",
             description: "Designed for productivity and performance.",
-            imageClass: "bg-gradient-to-br from-[#ff000031] to-[#ffa60038]",
+            backgroundImage: "url('/wavebook-bg.jpg')",
+            overlayColor: "bg-white/10",
         },
         {
             icon: "/icon.png",
             title: "WaveOS",
             description: "Intuitive, secure, and seamlessly integrated.",
-            imageClass: "bg-gradient-to-br from-[#ffff001c] to-[#80008027]",
+            backgroundImage: "url('/waveos-bg.jpg')",
+            overlayColor: "bg-black/15",
         },
     ];
 
     return (
         <div
-            className={`grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-3 p-3 min-h-screen transition-colors duration-500 ${isDark ? "bg-[#0a0a0a]" : "bg-[#f5f5f5]"
-                }`}
+            className={`min-h-screen transition-colors duration-300 ${
+                isDark ? "bg-black" : "bg-white"
+            }`}
         >
-            {productCards.map((card, index) => (
-                <div
-                    key={index}
-                    className={`
-                        ${card.imageClass}
-                        h-[80vh]
-                        flex flex-col items-center justify-center
-                        p-6 text-center
-                        hover:opacity-75
-                        transition-all duration-700
-                        ${isDark ? "text-white" : "text-[#111111]"}
-                    `}
-                >
-                    <div className="text-6xl mb-4">
-                        <img src={card.icon} alt={`${card.title} Logo`} className="h-18" />
-                    </div>
-                    <h2 className="text-3xl font-bold mb-2">{card.title}</h2>
-                    <p
-                        className={`text-lg mb-4 ${isDark ? "text-gray-300" : "text-gray-700"
-                            }`}
-                    >
-                        {card.description}
-                    </p>
-                    <Button label="Learn More" onClick={() => navigate("/store")} />
+            {/* Hero Section */}
+            <div className="text-center py-16 px-6">
+                <h1 className={`text-5xl md:text-6xl font-thin mb-4 ${
+                    isDark ? "text-white" : "text-black"
+                }`}>
+                    Wave
+                </h1>
+                <p className={`text-xl md:text-2xl font-light ${
+                    isDark ? "text-gray-300" : "text-gray-600"
+                }`}>
+                    Innovation that moves you.
+                </p>
+            </div>
+
+            {/* Product Grid */}
+            <div className="max-w-7xl mx-auto px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {productCards.map((card, index) => (
+                        <div
+                            key={index}
+                            className="group relative overflow-hidden rounded-2xl h-[70vh] cursor-pointer transform transition-all duration-700 hover:scale-[1.02] hover:shadow-2xl"
+                            style={{
+                                backgroundImage: card.backgroundImage,
+                                backgroundSize: 'cover',
+                                backgroundPosition: 'center',
+                                backgroundRepeat: 'no-repeat'
+                            }}
+                            onClick={() => navigate("/store")}
+                        >
+                            {/* Overlay for better text readability */}
+                            <div className={`absolute inset-0 ${card.overlayColor} transition-opacity duration-500 group-hover:opacity-75`} />
+                            
+                            {/* Content */}
+                            <div className="relative z-10 h-full flex flex-col items-center justify-center p-8 text-center text-white">
+                                {/* Icon */}
+                                <div className="mb-6 transform transition-transform duration-500 group-hover:scale-110">
+                                    <img 
+                                        src={card.icon} 
+                                        alt={`${card.title} Logo`} 
+                                        className="h-16 w-16 filter drop-shadow-lg" 
+                                    />
+                                </div>
+                                
+                                {/* Title */}
+                                <h2 className="text-4xl md:text-5xl font-thin mb-4 tracking-tight">
+                                    {card.title}
+                                </h2>
+                                
+                                {/* Description */}
+                                <p className="text-lg md:text-xl font-light mb-8 max-w-md opacity-90">
+                                    {card.description}
+                                </p>
+                                
+                                {/* CTA Button - Apple style */}
+                                <Button label="Learn More" onClick={() => navigate('/store')}/>
+                            </div>
+                            
+                            {/* Subtle gradient overlay for depth */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
+                        </div>
+                    ))}
                 </div>
-            ))}
+            </div>
+
+            {/* Bottom Spacing */}
+            <div className="h-20" />
         </div>
     );
 };

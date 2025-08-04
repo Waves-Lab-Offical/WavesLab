@@ -9,7 +9,7 @@ const RedirectHandler = () => {
     useEffect(() => {
         // Handle callback with no extra params
         handleRedirectCallback({}).then(() => {
-            navigate("/");
+            navigate("/profile");
         });
     }, [handleRedirectCallback, navigate]);
 

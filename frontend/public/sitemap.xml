@@ -1,8 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Home -->
     <url>
         <loc>https://waves-labs.com/</loc>
-        <lastmod>2025-08-01</lastmod>
+        <lastmod>2025-08-04</lastmod>
         <priority>1.00</priority>
     </url>
+
+    <!-- Store -->
+    <url>
+        <loc>https://waves-labs.com/store</loc>
+        <lastmod>2025-08-04</lastmod>
+        <priority>0.90</priority>
+    </url>
+    <url><loc>https://waves-labs.com/store/latest</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/store/wavebooks</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/store/waveos</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/store/accessories</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/search</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/store/order-status</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/store/beta-wavebooks</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/store/education</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/store/work</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/store/monteverde</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+
+    <!-- WaveBooks -->
+    <url>
+        <loc>https://waves-labs.com/books</loc>
+        <lastmod>2025-08-04</lastmod>
+        <priority>0.90</priority>
+    </url>
+    <url><loc>https://waves-labs.com/wave/wavebook-light</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wave/wavebook-pro</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wave/waveslab</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wave/waveslab-mini</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wave/wave-studio</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wave/wave-pro</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/waveslab/buy</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wave/accessories</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/wave/support</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/wave/os</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+
+    <!-- WavePad -->
+    <url>
+        <loc>https://waves-labs.com/wavepad</loc>
+        <lastmod>2025-08-04</lastmod>
+        <priority>0.90</priority>
+    </url>
+    <url><loc>https://waves-labs.com/wave/wave-pro</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wave/wave-light</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wave/wave</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wave/wave-mini</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wavepad/shop</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/wavepad/accessories</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/wavepad/support</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/wavepad/wavepados</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+
+    <!-- HeadPhones -->
+    <url>
+        <loc>https://waves-labs.com/headphones</loc>
+        <lastmod>2025-08-04</lastmod>
+        <priority>0.90</priority>
+    </url>
+    <url><loc>https://waves-labs.com/headphones/shop</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/headphones/accessories</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+
+    <!-- Support -->
+    <url>
+        <loc>https://waves-labs.com/support</loc>
+        <lastmod>2025-08-04</lastmod>
+        <priority>0.90</priority>
+    </url>
+    <url><loc>https://waves-labs.com/support/wavebooks</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/support/wave</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/support/waveslab</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/support/wavepads</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/support/headphone</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/support/community</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/support/repair</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+    <url><loc>https://waves-labs.com/support/contact</loc><lastmod>2025-08-04</lastmod><priority>0.70</priority></url>
+
+    <!-- Careers -->
+    <url>
+        <loc>https://waves-labs.com/careers</loc>
+        <lastmod>2025-08-04</lastmod>
+        <priority>0.90</priority>
+    </url>
+    <url><loc>https://waves-labs.com/careers/software-development</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/careers/backend-development</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/careers/kernel-development</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/careers/electrical-engineering</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/careers/ui-ux-design</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/careers/product-design</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/careers/ux-research</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+    <url><loc>https://waves-labs.com/careers/interface-prototyping</loc><lastmod>2025-08-04</lastmod><priority>0.80</priority></url>
+
 </urlset>

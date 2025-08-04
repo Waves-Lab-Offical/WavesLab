@@ -45,7 +45,7 @@ const NotFound = ({ isDark }: NotFoundProps) => {
                                 onChange={(e) => setSearch(e.target.value)}
                                 onKeyDown={(e) => {
                                     if (e.key === 'Enter') {
-                                        navigate(`/search?query=${search}`);
+                                        navigate('/site-map')
                                     }
                                 }}
                                 placeholder="Search waves-labs.com"
