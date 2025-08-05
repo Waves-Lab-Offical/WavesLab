@@ -1,14 +1,11 @@
-import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { Variants } from 'framer-motion'
 
 interface SiteMapProps {
-    isDark: boolean;
+    isDark?: boolean;
 }
 
 const SiteMap = ({ isDark }: SiteMapProps) => {
-    const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set());
     const [searchTerm, setSearchTerm] = useState("");
 
     const data: any = {
@@ -219,372 +216,116 @@ const SiteMap = ({ isDark }: SiteMapProps) => {
         ]
     };
 
-    // Theme styles
-    const themeStyles = {
-        background: isDark ? "bg-[#000000]" : "bg-[#f5f5f7]",
-        cardBackground: isDark ? "bg-[#1d1d1f]/80 backdrop-blur-xl" : "bg-white/80 backdrop-blur-xl",
-        sectionBackground: isDark ? "bg-[#2d2d2d]/50" : "bg-gray-50/80",
-        text: {
-            primary: isDark ? "text-[#f5f5f7]" : "text-[#1d1d1f]",
-            secondary: isDark ? "text-[#86868b]" : "text-[#6e6e73]",
-            muted: isDark ? "text-[#6e6e73]" : "text-[#86868b]"
-        },
-        border: isDark ? "border-[#2d2d2d]" : "border-[#d2d2d7]",
-        glass: isDark 
-            ? "bg-[#1d1d1f]/30 backdrop-blur-2xl border border-[#2d2d2d]/20"
-            : "bg-white/30 backdrop-blur-2xl border border-[#d2d2d7]/20"
-    };
-
-    // Animation variants
-    const containerVariants: Variants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                duration: 0.6,
-                staggerChildren: 0.1,
-                ease: [0.25, 0.46, 0.45, 0.94]
-            }
-        }
-    };
-
-    const itemVariants: Variants = {
-        hidden: { 
-            opacity: 0, 
-            y: 30,
-            filter: "blur(4px)"
-        },
-        visible: {
-            opacity: 1,
-            y: 0,
-            filter: "blur(0px)",
-            transition: {
-                duration: 0.6,
-                ease: [0.25, 0.46, 0.45, 0.94]
-            }
-        }
-    };
-
-    const sectionVariants: Variants = {
-        hidden: { 
-            opacity: 0,
-            height: 0,
-            y: -20
-        },
-        visible: {
-            opacity: 1,
-            height: "auto",
-            y: 0,
-            transition: {
-                duration: 0.5,
-                ease: [0.25, 0.46, 0.45, 0.94],
-                staggerChildren: 0.05
-            }
-        }
-    };
-
-    const linkVariants: Variants = {
-        rest: { 
-            scale: 1, 
-            x: 0,
-            opacity: 0.8 
-        },
-        hover: { 
-            scale: 1.02, 
-            x: 8,
-            opacity: 1,
-            transition: {
-                duration: 0.2,
-                ease: [0.25, 0.46, 0.45, 0.94]
-            }
-        }
-    };
-
-    // Filter function
+    // Filter function - searches in both label and keywords
     const filterItems = (items: any[], searchTerm: string) => {
         if (!searchTerm) return items;
+        const search = searchTerm.toLowerCase();
         return items.filter(item => 
-            item.label.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            item.keywords.toLowerCase().includes(searchTerm.toLowerCase())
+            item.label.toLowerCase().includes(search) ||
+            item.keywords.toLowerCase().includes(search)
         );
     };
 
-    // Toggle section expansion
-    const toggleSection = (sectionId: string) => {
-        const newExpanded = new Set(expandedSections);
-        if (newExpanded.has(sectionId)) {
-            newExpanded.delete(sectionId);
-        } else {
-            newExpanded.add(sectionId);
-        }
-        setExpandedSections(newExpanded);
+    // Filter sections based on search
+    const filterSections = (sections: any[], searchTerm: string) => {
+        if (!searchTerm) return sections;
+        return sections.map(section => ({
+            ...section,
+            items: filterItems(section.items, searchTerm)
+        })).filter(section => section.items.length > 0);
     };
 
-    return (
-        <motion.div 
-            className={`min-h-screen ${themeStyles.background} transition-all duration-500 relative overflow-hidden`}
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-        >
-            {/* Background Elements */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <motion.div
-                    className="absolute top-1/4 -left-1/4 w-96 h-96 bg-blue-500/5 rounded-full"
-                    animate={{
-                        x: [0, 100, 0],
-                        y: [0, -50, 0],
-                        scale: [1, 1.1, 1],
-                    }}
-                    transition={{
-                        duration: 20,
-                        repeat: Infinity,
-                        ease: "linear"
-                    }}
-                />
-                <motion.div
-                    className="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-purple-500/5 rounded-full"
-                    animate={{
-                        x: [0, -100, 0],
-                        y: [0, 50, 0],
-                        scale: [1.1, 1, 1.1],
-                    }}
-                    transition={{
-                        duration: 25,
-                        repeat: Infinity,
-                        ease: "linear"
-                    }}
-                />
-            </div>
+    // Filter nav items based on search
+    const filteredNavItems = searchTerm 
+        ? data.navItems.map((navItem: any) => ({
+            ...navItem,
+            submenu: navItem.hasSubmenu ? {
+                ...navItem.submenu,
+                sections: filterSections(navItem.submenu.sections, searchTerm)
+            } : null
+        })).filter((navItem: any) => 
+            navItem.label.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            navItem.keywords.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            (navItem.hasSubmenu && navItem.submenu.sections.length > 0)
+        )
+        : data.navItems;
 
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 relative z-10">
+    return (
+        <div className={`min-h-screen bg-white ${isDark && 'invert-100'}`}>
+            <div className="max-w-4xl mx-auto px-8 py-32">
                 
                 {/* Header */}
-                <motion.div 
-                    className="text-center mb-16"
-                    variants={itemVariants}
-                >
-                    <motion.h1 
-                        className={`text-5xl lg:text-7xl font-bold ${themeStyles.text.primary} mb-6 text-black`}
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                    >
-                        Site Map
-                    </motion.h1>
-                    <motion.p 
-                        className={`text-xl ${themeStyles.text.secondary} max-w-2xl mx-auto font-light leading-relaxed`}
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.4 }}
-                    >
-                        Explore all WavesLab products, services, and resources in one comprehensive overview.
-                    </motion.p>
-                </motion.div>
+                <div className="mb-24">
+                    <h1 className="text-4xl font-light text-black mb-6">
+                        WavesLab Site Map
+                    </h1>
+                </div>
 
                 {/* Search Bar */}
-                <motion.div 
-                    className="mb-12 max-w-2xl mx-auto"
-                    variants={itemVariants}
-                >
-                    <div className="relative">
-                        <motion.input
+                <div className="mb-20">
+                    <div className="relative max-w-md">
+                        <input
                             type="text"
-                            placeholder="Search site map..."
+                            placeholder="Search site map"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className={`w-full px-6 py-4 text-lg ${themeStyles.cardBackground} ${themeStyles.border} border rounded-2xl ${themeStyles.text.primary} placeholder-${isDark ? '[#86868b]' : '[#6e6e73]'} focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300`}
-                            whileFocus={{ scale: 1.02 }}
-                            transition={{ duration: 0.2 }}
+                            className="w-full px-4 py-3 text-base bg-white border border-gray-200 rounded-lg text-black placeholder-gray-500 focus:outline-none focus:border-gray-400 transition-colors"
                         />
-                        <motion.div 
-                            className="absolute right-4 top-1/2 transform -translate-y-1/2"
-                            whileHover={{ scale: 1.1 }}
-                        >
-                            <svg className={`w-6 h-6 ${themeStyles.text.muted}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                        </motion.div>
                     </div>
-                </motion.div>
+                </div>
 
-                {/* Site Map Grid */}
-                <motion.div 
-                    className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8"
-                    variants={containerVariants}
-                >
-                    {data.navItems.map((navItem: any, index: number) => (
-                        <motion.div
-                            key={navItem.label}
-                            className={`${themeStyles.glass} rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-500 relative overflow-hidden`}
-                            variants={itemVariants}
-                            whileHover={{ y: -8, scale: 1.02 }}
-                            custom={index}
-                        >
-                            {/* Card glow effect */}
-                            <motion.div
-                                className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-pink-500/5 rounded-3xl"
-                                animate={{
-                                    opacity: [0.3, 0.6, 0.3],
-                                }}
-                                transition={{
-                                    duration: 4,
-                                    repeat: Infinity,
-                                    ease: "easeInOut"
-                                }}
-                            />
-
-                            {/* Main category header */}
-                            <motion.div 
-                                className="relative z-10 mb-6"
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: index * 0.1 }}
-                            >
+                {/* Site Map Content */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-20">
+                    {filteredNavItems.map((navItem: any) => (
+                        <div key={navItem.label}>
+                            {/* Main category */}
+                            <div className="mb-8">
                                 <Link 
                                     to={navItem.to}
-                                    className="group"
+                                    className="text-xl font-medium text-black hover:text-gray-600 transition-colors"
                                 >
-                                    <motion.h2 
-                                        className={`text-2xl font-bold ${themeStyles.text.primary} mb-2 group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300`}
-                                        whileHover={{ x: 4 }}
-                                    >
-                                        {navItem.label}
-                                    </motion.h2>
+                                    {navItem.label}
                                 </Link>
-                                <motion.button
-                                    onClick={() => toggleSection(navItem.label)}
-                                    className={`text-sm ${themeStyles.text.secondary} hover:${themeStyles.text.primary} transition-colors duration-200 flex items-center space-x-2`}
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    <span>
-                                        {expandedSections.has(navItem.label) ? 'Show less' : 'Show more'}
-                                    </span>
-                                    <motion.svg 
-                                        className="w-4 h-4"
-                                        animate={{ rotate: expandedSections.has(navItem.label) ? 180 : 0 }}
-                                        transition={{ duration: 0.3 }}
-                                        fill="none" 
-                                        stroke="currentColor" 
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                    </motion.svg>
-                                </motion.button>
-                            </motion.div>
+                            </div>
 
-                            {/* Expandable sections */}
-                            <AnimatePresence>
-                                {expandedSections.has(navItem.label) && navItem.hasSubmenu && (
-                                    <motion.div
-                                        variants={sectionVariants}
-                                        initial="hidden"
-                                        animate="visible"
-                                        exit="hidden"
-                                        className="space-y-6 relative z-10"
-                                    >
-                                        {navItem.submenu.sections.map((section: any, sectionIndex: number) => (
-                                            <motion.div 
-                                                key={section.title}
-                                                className={`p-4 rounded-2xl ${themeStyles.sectionBackground}`}
-                                                variants={itemVariants}
-                                                custom={sectionIndex}
-                                            >
-                                                <motion.h3 
-                                                    className={`text-lg font-semibold ${themeStyles.text.primary} mb-4 flex items-center`}
-                                                    whileHover={{ x: 4 }}
-                                                >
-                                                    <motion.div
-                                                        className="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mr-3"
-                                                        animate={{ scale: [1, 1.2, 1] }}
-                                                        transition={{ duration: 2, repeat: Infinity }}
-                                                    />
-                                                    {section.title}
-                                                </motion.h3>
-                                                <div className="space-y-2">
-                                                    {filterItems(section.items, searchTerm).map((item: any, itemIndex: number) => (
-                                                        <motion.div
-                                                            key={item.label}
-                                                            variants={linkVariants}
-                                                            initial="rest"
-                                                            whileHover="hover"
-                                                            custom={itemIndex}
-                                                        >
-                                                            <Link
-                                                                to={item.to}
-                                                                className={`block py-2 px-3 rounded-xl text-sm ${themeStyles.text.secondary} hover:${themeStyles.text.primary} hover:bg-opacity-50 transition-all duration-200 font-medium`}
-                                                            >
-                                                                {item.label}
-                                                            </Link>
-                                                        </motion.div>
-                                                    ))}
-                                                </div>
-                                            </motion.div>
-                                        ))}
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-
-                            {/* Preview items when collapsed */}
-                            {!expandedSections.has(navItem.label) && navItem.hasSubmenu && (
-                                <motion.div 
-                                    className="space-y-2 relative z-10"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    transition={{ delay: 0.3 }}
-                                >
-                                    {navItem.submenu.sections.slice(0, 1).map((section: any) => 
-                                        section.items.slice(0, 3).map((item: any, itemIndex: number) => (
-                                            <motion.div
-                                                key={item.label}
-                                                variants={linkVariants}
-                                                initial="rest"
-                                                whileHover="hover"
-                                                custom={itemIndex}
-                                            >
+                            {/* Sections */}
+                            {navItem.hasSubmenu && navItem.submenu.sections.map((section: any) => (
+                                <div key={section.title} className="mb-12">
+                                    <h3 className="text-sm font-medium text-gray-600 uppercase tracking-wide mb-4">
+                                        {section.title}
+                                    </h3>
+                                    <div className="space-y-2">
+                                        {section.items.map((item: any) => (
+                                            <div key={item.label}>
                                                 <Link
                                                     to={item.to}
-                                                    className={`block py-2 px-3 rounded-xl text-sm ${themeStyles.text.muted} hover:${themeStyles.text.primary} transition-all duration-200 font-light`}
+                                                    className="text-base font-light text-black hover:text-gray-600 transition-colors block"
                                                 >
                                                     {item.label}
                                                 </Link>
-                                            </motion.div>
-                                        ))
-                                    )}
-                                    <motion.div 
-                                        className={`text-xs ${themeStyles.text.muted} px-3 py-2`}
-                                        animate={{ opacity: [0.5, 1, 0.5] }}
-                                        transition={{ duration: 2, repeat: Infinity }}
-                                    >
-                                        +{navItem.submenu.sections.reduce((acc: number, section: any) => acc + section.items.length, 0) - 3} more items
-                                    </motion.div>
-                                </motion.div>
-                            )}
-                        </motion.div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     ))}
-                </motion.div>
+                </div>
 
-                {/* Footer info */}
-                <motion.div 
-                    className="text-center mt-20"
-                    variants={itemVariants}
-                >
-                    <motion.p 
-                        className={`${themeStyles.text.muted} text-sm font-light`}
-                        whileHover={{ scale: 1.05 }}
-                    >
+                {/* Footer */}
+                <div className="mt-32 pt-16 border-t border-gray-100">
+                    <p className="text-sm text-gray-500 font-light">
                         Can't find what you're looking for?{" "}
                         <Link 
                             to="/support/contact" 
-                            className="text-blue-500 hover:text-blue-400 transition-colors duration-200 font-medium"
+                            className="text-blue-500 hover:text-blue-600 transition-colors"
                         >
                             Contact our support team
                         </Link>
-                    </motion.p>
-                </motion.div>
+                    </p>
+                </div>
             </div>
-        </motion.div>
+        </div>
     );
 };
 

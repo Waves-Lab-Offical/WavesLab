@@ -14,28 +14,28 @@ const Overview = ({ isDark }: OverviewProps) => {
             icon: "/icon.png",
             title: "Wave Studio",
             description: "Unleash your creativity with powerful tools.",
-            backgroundImage: "url('/wave-studio-bg.jpg')", // Custom background image
+            backgroundImage: "url('/images/wavebook.png')", // Custom background image
             overlayColor: "bg-black/20", // Subtle overlay for text readability
         },
         {
             icon: "/icon.png",
             title: "WavePad",
             description: "The ultimate portable experience.",
-            backgroundImage: "url('/wavepad-bg.jpg')",
+            backgroundImage: "url('/images/wavepad.jpg')",
             overlayColor: "bg-black/10",
         },
         {
             icon: "/icon.png",
             title: "WaveBook",
             description: "Designed for productivity and performance.",
-            backgroundImage: "url('/wavebook-bg.jpg')",
+            backgroundImage: "url('/images/wavebook.png')",
             overlayColor: "bg-white/10",
         },
         {
             icon: "/icon.png",
             title: "WaveOS",
             description: "Intuitive, secure, and seamlessly integrated.",
-            backgroundImage: "url('/waveos-bg.jpg')",
+            backgroundImage: "url('/images/wavepad.jpg')",
             overlayColor: "bg-black/15",
         },
     ];

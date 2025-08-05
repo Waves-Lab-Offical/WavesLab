@@ -59,7 +59,7 @@ const Navbar = (props: any) => {
     })
 
     // Dynamic dark mode updates
-    useEffect(() => {
+    useEffect(() => { 
         // Priority order: navContrastMode > props.isdark
         if (navContrastMode !== undefined) {
             setIsDark(navContrastMode)
